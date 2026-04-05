@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="60dp"
+        android:layout_marginEnd="16dp"
+        android:text="TextView"
+        android:textAlignment="textEnd"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:text="TextView"
+        android:textAlignment="textEnd"
+        android:textColor="#FFFFFF"
+        android:textSize="45sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView" />
+
+    <androidx.gridlayout.widget.GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:columnCount="4"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView2"
+        app:layout_constraintVertical_bias="0.0"
+        app:rowCount="5">
+
+        <ImageButton
+            android:id="@+id/btnBorrar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#000000"
+            android:src="@android:drawable/ic_input_delete" />
+
+        <Button android:id="@+id/btnAC"    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AC" />
+        <Button android:id="@+id/btnPor"   android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="%" />
+        <Button android:id="@+id/btnDiv"   android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="/" />
+
+        <Button android:id="@+id/btn7"     android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="7" />
+        <Button android:id="@+id/btn8"     android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="8" />
+        <Button android:id="@+id/btn9"     android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="9" />
+        <Button android:id="@+id/btnMul"   android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="X" />
+
+        <Button android:id="@+id/btn4"     android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4" />
+        <Button android:id="@+id/btn5"     android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5" />
+        <Button android:id="@+id/btn6"     android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="6" />
+        <Button android:id="@+id/btnRes"   android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-" />
+
+        <Button android:id="@+id/btn1"     android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" />
+        <Button android:id="@+id/btn2"     android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2" />
+        <Button android:id="@+id/btn3"     android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3" />
+        <Button android:id="@+id/btnSum"   android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+" />
+
+        <Button android:id="@+id/btnSig"   android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+/-" />
+        <Button android:id="@+id/btn0"     android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+        <Button android:id="@+id/btnPunto" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="." />
+        <Button android:id="@+id/btnIgual" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="=" />
+
+    </androidx.gridlayout.widget.GridLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
