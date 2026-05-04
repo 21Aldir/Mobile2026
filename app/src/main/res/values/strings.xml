@@ -1,3 +1,17 @@
 <resources>
-    <string name="app_name">Clase12</string>
+    <string name="app_name">Control Escolar Pro</string>
+    <string name="toolbar_subtitle">Grupos, alumnos y asistencias en una sola experiencia</string>
+    <string name="back_label">Regresar</string>
+    <string name="empty_state_default">No hay informacion disponible para mostrar.</string>
+    <string name="cursos_title">Grupos disponibles</string>
+    <string name="cursos_loading">Cargando grupos registrados...</string>
+    <string name="cursos_subtitle">%1$d grupos activos con informacion de asistencia</string>
+    <string name="alumnos_title">Alumnos inscritos</string>
+    <string name="alumnos_subtitle">Listado del curso %1$s</string>
+    <string name="alumno_meta_asistencias">%1$d asistencias registradas</string>
+    <string name="alumno_supporting">Selecciona un alumno para revisar su historial dentro de este grupo.</string>
+    <string name="asistencias_title">Asistencias</string>
+    <string name="asistencias_subtitle">%1$s en %2$s</string>
+    <string name="asistencia_meta">Seguimiento del alumno: %1$s</string>
+    <string name="asistencia_supporting">Curso actual: %1$s</string>
 </resources>
