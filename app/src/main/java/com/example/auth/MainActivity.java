@@ -3,6 +3,7 @@ package com.example.auth;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,6 +13,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.auth.database.AppDatabase;
 import com.example.auth.model.User;
 import com.example.auth.ui.adapter.GenericAdapter;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 
 import java.util.List;
 import java.util.concurrent.Executors;
@@ -19,7 +22,6 @@ import java.util.concurrent.Executors;
 public class MainActivity extends AppCompatActivity {
 
     private GenericAdapter<User> adapter;
-    private TextView tvTotalUsers;
     private TextView tvUserCount;
 
     @Override
@@ -27,27 +29,63 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        tvTotalUsers = findViewById(R.id.tvTotalUsers);
-        tvUserCount  = findViewById(R.id.tvUserCount);
+        tvUserCount = findViewById(R.id.tvUserCount);
 
-        Button btnGoRegister = findViewById(R.id.btnGoRegister);
-        Button btnGoLogin    = findViewById(R.id.btnGoLogin);
+        setupHeader();
+        removeDuplicateUsers();
+        setupRecyclerView();
 
-        btnGoRegister.setOnClickListener(v ->
+        findViewById(R.id.btnGoRegister).setOnClickListener(v ->
             startActivity(new Intent(this, RegisterActivity.class))
         );
+    }
 
-        btnGoLogin.setOnClickListener(v ->
-            startActivity(new Intent(this, LoginActivity.class))
-        );
+    private void setupHeader() {
+        TokenManager tm = TokenManager.getInstance(this);
+        TextView tvUserName  = findViewById(R.id.tvUserName);
+        TextView tvUserEmail = findViewById(R.id.tvUserEmail);
+        ImageButton btnLogout = findViewById(R.id.btnLogout);
 
-        setupRecyclerView();
+        String name  = tm.getUserName();
+        String email = tm.getUserEmail();
+
+        if (name != null)  tvUserName.setText(name);
+        if (email != null) tvUserEmail.setText(email);
+
+        btnLogout.setOnClickListener(v -> logout());
+    }
+
+    private void logout() {
+        TokenManager tm = TokenManager.getInstance(this);
+        if (tm.isGoogleSession()) {
+            GoogleSignIn.getClient(this,
+                new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN).build()
+            ).signOut();
+        }
+        tm.clearTokens();
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         loadUsers();
+    }
+
+    private void removeDuplicateUsers() {
+        Executors.newSingleThreadExecutor().execute(() -> {
+            com.example.auth.database.UserDao dao = AppDatabase.getInstance(this).userDao();
+            List<User> all = dao.getAll();
+            java.util.Set<String> seen = new java.util.HashSet<>();
+            for (User u : all) {
+                String key = u.email != null ? u.email : String.valueOf(u.id);
+                if (!seen.add(key)) {
+                    dao.delete(u);
+                }
+            }
+        });
     }
 
     private void setupRecyclerView() {
@@ -77,8 +115,7 @@ public class MainActivity extends AppCompatActivity {
             runOnUiThread(() -> {
                 adapter.submitList(users);
                 int count = users.size();
-                tvTotalUsers.setText(count + " usuario" + (count != 1 ? "s" : "") + " registrado" + (count != 1 ? "s" : ""));
-                tvUserCount.setText(String.valueOf(count));
+                tvUserCount.setText(count + " usuario" + (count != 1 ? "s" : ""));
             });
         });
     }

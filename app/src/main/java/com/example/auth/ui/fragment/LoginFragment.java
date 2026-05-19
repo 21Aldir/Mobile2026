@@ -29,7 +29,6 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.SignInButton;
 import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.tasks.Task;
 
@@ -46,6 +45,7 @@ public class LoginFragment extends Fragment {
         super.onCreate(savedInstanceState);
 
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(getString(R.string.default_web_client_id))
                 .requestEmail()
                 .requestProfile()
                 .build();
@@ -76,9 +76,7 @@ public class LoginFragment extends Fragment {
         Button btnLogin = view.findViewById(R.id.btnLogin);
         btnLogin.setOnClickListener(v -> login());
 
-        SignInButton btnGoogleSignIn = view.findViewById(R.id.btnGoogleSignIn);
-        btnGoogleSignIn.setSize(SignInButton.SIZE_WIDE);
-        btnGoogleSignIn.setOnClickListener(v -> startGoogleSignIn());
+        view.findViewById(R.id.btnGoogleSignIn).setOnClickListener(v -> startGoogleSignIn());
     }
 
     private void login() {
@@ -169,15 +167,21 @@ public class LoginFragment extends Fragment {
         user.isActive  = true;
         user.isAdmin   = false;
 
-        Executors.newSingleThreadExecutor().execute(() ->
-            AppDatabase.getInstance(requireContext()).userDao().insert(user)
-        );
+        Context ctx = requireContext().getApplicationContext();
+        Executors.newSingleThreadExecutor().execute(() -> {
+            com.example.auth.database.UserDao dao = AppDatabase.getInstance(ctx).userDao();
+            if (dao.findByEmail(user.email) == null) {
+                dao.insert(user);
+            }
+        });
+
+        TokenManager.getInstance(ctx).saveGoogleSession(
+                account.getDisplayName(), account.getEmail());
 
         if (getActivity() != null) {
-            getActivity().runOnUiThread(() ->
-                Toast.makeText(getContext(),
-                    "¡Bienvenido, " + account.getDisplayName() + "!", Toast.LENGTH_LONG).show()
-            );
+            Intent intent = new Intent(getActivity(), com.example.auth.MainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
         }
     }
 
