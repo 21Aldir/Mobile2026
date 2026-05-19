@@ -66,6 +66,48 @@ public class AuthApi {
         });
     }
 
+    public static void refresh(String refreshToken, AuthCallback callback) {
+        JSONObject body = new JSONObject();
+        try {
+            body.put("refresh_token", refreshToken);
+        } catch (JSONException e) {
+            callback.onFailure("Error al armar los datos");
+            return;
+        }
+
+        Request request = new Request.Builder()
+                .url(ApiClient.BASE_URL + "/api/auth/refresh")
+                .post(RequestBody.create(body.toString(), ApiClient.JSON))
+                .build();
+
+        ApiClient.get().newCall(request).enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+                callback.onFailure("Error de red: " + e.getMessage());
+            }
+
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                String responseBody = response.body() != null ? response.body().string() : "";
+                if (response.isSuccessful()) {
+                    try {
+                        JSONObject json = new JSONObject(responseBody);
+                        callback.onSuccess(new TokenResponse(
+                            json.getString("access_token"),
+                            json.getString("refresh_token"),
+                            json.getString("token_type"),
+                            json.getInt("expires_in")
+                        ));
+                    } catch (JSONException e) {
+                        callback.onFailure("Error al leer el nuevo token");
+                    }
+                } else {
+                    callback.onFailure("Refresh inválido: " + response.code());
+                }
+            }
+        });
+    }
+
     public static void login(LoginRequest req, AuthCallback callback) {
         JSONObject body = new JSONObject();
         try {

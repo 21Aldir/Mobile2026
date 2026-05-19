@@ -18,6 +18,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.auth.R;
+import com.example.auth.TokenManager;
 import com.example.auth.api.AuthApi;
 import com.example.auth.database.AppDatabase;
 import com.example.auth.model.LoginRequest;
@@ -97,11 +98,8 @@ public class LoginFragment extends Fragment {
                 Context context = getContext();
                 if (context == null) return;
 
-                SharedPreferences prefs = context.getSharedPreferences("auth", Context.MODE_PRIVATE);
-                prefs.edit()
-                    .putString("access_token", token.accessToken)
-                    .putString("refresh_token", token.refreshToken)
-                    .apply();
+                // TokenManager guarda tokens + timestamp de expiración
+                TokenManager.getInstance(context).saveTokens(token);
 
                 AuthApi.getProfile(token.accessToken, new AuthApi.ProfileCallback() {
                     @Override
