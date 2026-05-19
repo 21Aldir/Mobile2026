@@ -1,5 +1,6 @@
 package com.example.auth.ui.fragment;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -69,6 +70,8 @@ public class RegisterFragment extends Fragment {
         AuthApi.register(new RegisterRequest(email, username, fullName, password), new AuthApi.AuthCallback() {
             @Override
             public void onSuccess(TokenResponse token) {
+                if (!isAdded()) return;
+
                 AuthApi.getProfile(token.accessToken, new AuthApi.ProfileCallback() {
                     @Override
                     public void onSuccess(UserProfile profile) {
@@ -86,35 +89,44 @@ public class RegisterFragment extends Fragment {
                         user.isAdmin         = profile.isAdmin;
                         user.createdAt       = profile.createdAt;
 
-                        Executors.newSingleThreadExecutor().execute(() ->
-                            AppDatabase.getInstance(requireContext()).userDao().insert(user)
-                        );
+                        Context context = getContext();
+                        if (context != null) {
+                            Executors.newSingleThreadExecutor().execute(() ->
+                                AppDatabase.getInstance(context).userDao().insert(user)
+                            );
+                        }
 
-                        requireActivity().runOnUiThread(() -> {
-                            Toast.makeText(requireContext(),
-                                "Registro exitoso. ¡Ya puedes iniciar sesión!", Toast.LENGTH_LONG).show();
-                            startActivity(new Intent(requireContext(), LoginActivity.class));
-                            requireActivity().finish();
-                        });
+                        if (getActivity() != null) {
+                            getActivity().runOnUiThread(() -> {
+                                Toast.makeText(getContext(),
+                                    "Registro exitoso. ¡Ya puedes iniciar sesión!", Toast.LENGTH_LONG).show();
+                                startActivity(new Intent(getContext(), LoginActivity.class));
+                                getActivity().finish();
+                            });
+                        }
                     }
 
                     @Override
                     public void onFailure(String error) {
-                        requireActivity().runOnUiThread(() -> {
-                            Toast.makeText(requireContext(),
-                                "Registro exitoso. ¡Ya puedes iniciar sesión!", Toast.LENGTH_LONG).show();
-                            startActivity(new Intent(requireContext(), LoginActivity.class));
-                            requireActivity().finish();
-                        });
+                        if (getActivity() != null) {
+                            getActivity().runOnUiThread(() -> {
+                                Toast.makeText(getContext(),
+                                    "Registro exitoso. ¡Ya puedes iniciar sesión!", Toast.LENGTH_LONG).show();
+                                startActivity(new Intent(getContext(), LoginActivity.class));
+                                getActivity().finish();
+                            });
+                        }
                     }
                 });
             }
 
             @Override
             public void onFailure(String error) {
-                requireActivity().runOnUiThread(() ->
-                    Toast.makeText(requireContext(), error, Toast.LENGTH_LONG).show()
-                );
+                if (getActivity() != null) {
+                    getActivity().runOnUiThread(() ->
+                        Toast.makeText(getContext(), error, Toast.LENGTH_LONG).show()
+                    );
+                }
             }
         });
     }

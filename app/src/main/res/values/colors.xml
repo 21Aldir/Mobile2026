@@ -2,4 +2,21 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- BBVA palette -->
+    <color name="bbva_navy">#072146</color>
+    <color name="bbva_navy_mid">#0A2D5E</color>
+    <color name="bbva_teal">#1DBDAD</color>
+    <color name="bbva_teal_dark">#16A698</color>
+    <color name="bbva_white_60">#99FFFFFF</color>
+    <color name="bbva_white_30">#4DFFFFFF</color>
+
+    <!-- Aliases que usa el resto del proyecto -->
+    <color name="auth_primary">#1DBDAD</color>
+    <color name="auth_primary_dark">#072146</color>
+    <color name="auth_accent">#1DBDAD</color>
+    <color name="auth_surface">#072146</color>
+    <color name="auth_success">#1DBDAD</color>
+    <color name="auth_warning">#FF6B6B</color>
+    <color name="auth_text_secondary">#99FFFFFF</color>
 </resources>

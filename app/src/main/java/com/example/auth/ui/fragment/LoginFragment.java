@@ -1,6 +1,7 @@
 package com.example.auth.ui.fragment;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -10,6 +11,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -21,12 +24,41 @@ import com.example.auth.model.LoginRequest;
 import com.example.auth.model.TokenResponse;
 import com.example.auth.model.User;
 import com.example.auth.model.UserProfile;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInClient;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.SignInButton;
+import com.google.android.gms.common.api.ApiException;
+import com.google.android.gms.tasks.Task;
 
 import java.util.concurrent.Executors;
 
 public class LoginFragment extends Fragment {
 
     private EditText etUsername, etPassword;
+    private GoogleSignInClient googleSignInClient;
+    private ActivityResultLauncher<Intent> googleSignInLauncher;
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestEmail()
+                .requestProfile()
+                .build();
+
+        googleSignInClient = GoogleSignIn.getClient(requireActivity(), gso);
+
+        googleSignInLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(result.getData());
+                    handleGoogleSignInResult(task);
+                }
+        );
+    }
 
     @Nullable
     @Override
@@ -42,6 +74,10 @@ public class LoginFragment extends Fragment {
 
         Button btnLogin = view.findViewById(R.id.btnLogin);
         btnLogin.setOnClickListener(v -> login());
+
+        SignInButton btnGoogleSignIn = view.findViewById(R.id.btnGoogleSignIn);
+        btnGoogleSignIn.setSize(SignInButton.SIZE_WIDE);
+        btnGoogleSignIn.setOnClickListener(v -> startGoogleSignIn());
     }
 
     private void login() {
@@ -56,8 +92,12 @@ public class LoginFragment extends Fragment {
         AuthApi.login(new LoginRequest(username, password), new AuthApi.AuthCallback() {
             @Override
             public void onSuccess(TokenResponse token) {
-                SharedPreferences prefs = requireContext()
-                    .getSharedPreferences("auth", Context.MODE_PRIVATE);
+                if (!isAdded()) return;
+
+                Context context = getContext();
+                if (context == null) return;
+
+                SharedPreferences prefs = context.getSharedPreferences("auth", Context.MODE_PRIVATE);
                 prefs.edit()
                     .putString("access_token", token.accessToken)
                     .putString("refresh_token", token.refreshToken)
@@ -67,29 +107,80 @@ public class LoginFragment extends Fragment {
                     @Override
                     public void onSuccess(UserProfile profile) {
                         saveUserToRoom(profile, password);
-                        requireActivity().runOnUiThread(() ->
-                            Toast.makeText(requireContext(),
-                                "¡Bienvenido, " + profile.username + "!", Toast.LENGTH_LONG).show()
-                        );
+                        if (getActivity() != null) {
+                            getActivity().runOnUiThread(() ->
+                                Toast.makeText(getContext(),
+                                    "¡Bienvenido, " + profile.username + "!", Toast.LENGTH_LONG).show()
+                            );
+                        }
                     }
 
                     @Override
                     public void onFailure(String error) {
-                        requireActivity().runOnUiThread(() ->
-                            Toast.makeText(requireContext(),
-                                "¡Inicio de sesión exitoso!", Toast.LENGTH_LONG).show()
-                        );
+                        if (getActivity() != null) {
+                            getActivity().runOnUiThread(() ->
+                                Toast.makeText(getContext(),
+                                    "¡Inicio de sesión exitoso!", Toast.LENGTH_LONG).show()
+                            );
+                        }
                     }
                 });
             }
 
             @Override
             public void onFailure(String error) {
-                requireActivity().runOnUiThread(() ->
-                    Toast.makeText(requireContext(), error, Toast.LENGTH_LONG).show()
-                );
+                if (getActivity() != null) {
+                    getActivity().runOnUiThread(() ->
+                        Toast.makeText(getContext(), error, Toast.LENGTH_LONG).show()
+                    );
+                }
             }
         });
+    }
+
+    private void startGoogleSignIn() {
+        GoogleSignInAccount account = GoogleSignIn.getLastSignedInAccount(requireActivity());
+        if (account != null) {
+            // Ya tiene sesión activa, reutilizarla
+            saveGoogleUser(account);
+            return;
+        }
+        googleSignInLauncher.launch(googleSignInClient.getSignInIntent());
+    }
+
+    private void handleGoogleSignInResult(Task<GoogleSignInAccount> completedTask) {
+        try {
+            GoogleSignInAccount account = completedTask.getResult(ApiException.class);
+            saveGoogleUser(account);
+        } catch (ApiException e) {
+            String msg = e.getStatusCode() == 12501
+                    ? "Inicio de sesión cancelado"
+                    : "Error Google Sign-In: " + e.getStatusCode();
+            Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void saveGoogleUser(GoogleSignInAccount account) {
+        User user = new User();
+        user.fullName  = account.getDisplayName();
+        user.email     = account.getEmail();
+        user.correo    = account.getEmail();
+        user.username  = account.getEmail() != null
+                ? account.getEmail().split("@")[0]
+                : account.getId();
+        user.isActive  = true;
+        user.isAdmin   = false;
+
+        Executors.newSingleThreadExecutor().execute(() ->
+            AppDatabase.getInstance(requireContext()).userDao().insert(user)
+        );
+
+        if (getActivity() != null) {
+            getActivity().runOnUiThread(() ->
+                Toast.makeText(getContext(),
+                    "¡Bienvenido, " + account.getDisplayName() + "!", Toast.LENGTH_LONG).show()
+            );
+        }
     }
 
     private void saveUserToRoom(UserProfile profile, String password) {
