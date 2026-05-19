@@ -19,21 +19,24 @@ import java.util.concurrent.Executors;
 public class MainActivity extends AppCompatActivity {
 
     private GenericAdapter<User> adapter;
+    private TextView tvTotalUsers;
+    private TextView tvUserCount;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        tvTotalUsers = findViewById(R.id.tvTotalUsers);
+        tvUserCount  = findViewById(R.id.tvUserCount);
+
         Button btnGoRegister = findViewById(R.id.btnGoRegister);
         Button btnGoLogin    = findViewById(R.id.btnGoLogin);
 
-        // Navegar a la pantalla de registro
         btnGoRegister.setOnClickListener(v ->
             startActivity(new Intent(this, RegisterActivity.class))
         );
 
-        // Navegar a la pantalla de login
         btnGoLogin.setOnClickListener(v ->
             startActivity(new Intent(this, LoginActivity.class))
         );
@@ -52,13 +55,17 @@ public class MainActivity extends AppCompatActivity {
         rvUsers.setLayoutManager(new LinearLayoutManager(this));
 
         adapter = new GenericAdapter<>(R.layout.item_user, (view, user) -> {
+            TextView tvAvatar   = view.findViewById(R.id.tvAvatar);
             TextView tvNombre   = view.findViewById(R.id.tvNombre);
             TextView tvUsername = view.findViewById(R.id.tvUsername);
             TextView tvEmail    = view.findViewById(R.id.tvEmail);
 
-            tvNombre.setText(user.fullName != null ? user.fullName : user.nombre);
+            String nombre = user.fullName != null ? user.fullName : user.nombre;
+            tvNombre.setText(nombre);
             tvUsername.setText("@" + user.username);
             tvEmail.setText(user.email);
+            tvAvatar.setText(nombre != null && !nombre.isEmpty()
+                    ? String.valueOf(nombre.charAt(0)).toUpperCase() : "?");
         });
 
         rvUsers.setAdapter(adapter);
@@ -67,7 +74,12 @@ public class MainActivity extends AppCompatActivity {
     private void loadUsers() {
         Executors.newSingleThreadExecutor().execute(() -> {
             List<User> users = AppDatabase.getInstance(this).userDao().getAll();
-            runOnUiThread(() -> adapter.submitList(users));
+            runOnUiThread(() -> {
+                adapter.submitList(users);
+                int count = users.size();
+                tvTotalUsers.setText(count + " usuario" + (count != 1 ? "s" : "") + " registrado" + (count != 1 ? "s" : ""));
+                tvUserCount.setText(String.valueOf(count));
+            });
         });
     }
 }

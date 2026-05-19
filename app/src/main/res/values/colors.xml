@@ -3,20 +3,28 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- BBVA palette -->
-    <color name="bbva_navy">#072146</color>
-    <color name="bbva_navy_mid">#0A2D5E</color>
-    <color name="bbva_teal">#1DBDAD</color>
-    <color name="bbva_teal_dark">#16A698</color>
+    <!-- BBVA brand palette (exact values from app) -->
+    <color name="bbva_navy">#062851</color>
+    <color name="bbva_core_dark_blue">#043263</color>
+    <color name="bbva_core_blue">#004481</color>
+    <color name="bbva_medium_blue">#1973B8</color>
+    <color name="bbva_aqua">#2DCCCD</color>
+    <color name="bbva_dark_aqua">#049D99</color>
+    <color name="bbva_off_white">#F4F4F4</color>
+
+    <!-- Transparency helpers -->
     <color name="bbva_white_60">#99FFFFFF</color>
     <color name="bbva_white_30">#4DFFFFFF</color>
+    <color name="bbva_white_10">#1AFFFFFF</color>
 
-    <!-- Aliases que usa el resto del proyecto -->
-    <color name="auth_primary">#1DBDAD</color>
-    <color name="auth_primary_dark">#072146</color>
-    <color name="auth_accent">#1DBDAD</color>
-    <color name="auth_surface">#072146</color>
-    <color name="auth_success">#1DBDAD</color>
+    <!-- Auth aliases -->
+    <color name="auth_primary">#2DCCCD</color>
+    <color name="auth_primary_dark">#043263</color>
+    <color name="auth_accent">#2DCCCD</color>
+    <color name="auth_surface">#062851</color>
+    <color name="auth_success">#2DCCCD</color>
     <color name="auth_warning">#FF6B6B</color>
     <color name="auth_text_secondary">#99FFFFFF</color>
+    <color name="bbva_teal">#2DCCCD</color>
+    <color name="bbva_teal_dark">#049D99</color>
 </resources>

@@ -7,6 +7,14 @@
 
     <style name="Theme.Auth" parent="Base.Theme.Auth" />
 
+    <style name="Theme.Auth.Splash" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/bbva_navy</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:statusBarColor">@color/bbva_navy</item>
+        <item name="android:navigationBarColor">@color/bbva_navy</item>
+    </style>
+
     <style name="Theme.Auth.Login" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/bbva_teal</item>
         <item name="colorOnPrimary">@color/white</item>

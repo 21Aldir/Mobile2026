@@ -1,15 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <!-- Fondo gradiente azul marino BBVA -->
-    <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:contentDescription="@null"
-        android:scaleType="centerCrop"
-        android:src="@drawable/bg_gradient_core_blue" />
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient_core_blue">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -20,14 +13,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="32dp">
+            android:paddingStart="28dp"
+            android:paddingEnd="28dp"
+            android:paddingBottom="40dp">
 
-            <!-- Logo BBVA -->
+            <!-- BBVA app icon (real asset from APK) -->
             <ImageView
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:layout_marginTop="40dp"
-                android:layout_marginBottom="32dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="60dp"
+                android:layout_marginBottom="40dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ico_bbva" />
 
@@ -44,66 +39,74 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:layout_marginBottom="40dp"
-                android:text="Ingresa a tu cuenta"
+                android:layout_marginBottom="44dp"
+                android:text="Ingresa a tu cuenta BBVA"
                 android:textColor="@color/bbva_white_60"
                 android:textSize="15sp" />
 
-            <!-- Campo usuario -->
+            <!-- Label usuario -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Usuario o correo"
+                android:layout_marginBottom="6dp"
+                android:text="USUARIO O CORREO"
                 android:textColor="@color/bbva_white_60"
-                android:textSize="12sp" />
+                android:textSize="10sp"
+                android:letterSpacing="0.12" />
 
             <EditText
                 android:id="@+id/etUsername"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginBottom="24dp"
+                android:layout_height="50dp"
+                android:layout_marginBottom="28dp"
                 android:autofillHints="username,emailAddress"
                 android:background="@drawable/bg_input_bbva"
+                android:hint="usuario@bbva.com"
                 android:inputType="textEmailAddress"
                 android:paddingStart="0dp"
                 android:paddingEnd="0dp"
                 android:paddingBottom="8dp"
                 android:textColor="@color/white"
-                android:textColorHint="@color/bbva_white_30" />
+                android:textColorHint="@color/bbva_white_30"
+                android:textSize="16sp" />
 
-            <!-- Campo contraseña -->
+            <!-- Label contraseña -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Contraseña"
+                android:layout_marginBottom="6dp"
+                android:text="CONTRASEÑA"
                 android:textColor="@color/bbva_white_60"
-                android:textSize="12sp" />
+                android:textSize="10sp"
+                android:letterSpacing="0.12" />
 
             <EditText
                 android:id="@+id/etPassword"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="50dp"
                 android:layout_marginBottom="8dp"
                 android:autofillHints="password"
                 android:background="@drawable/bg_input_bbva"
+                android:hint="••••••••"
                 android:inputType="textPassword"
                 android:paddingStart="0dp"
                 android:paddingEnd="0dp"
                 android:paddingBottom="8dp"
                 android:textColor="@color/white"
-                android:textColorHint="@color/bbva_white_30" />
+                android:textColorHint="@color/bbva_white_30"
+                android:textSize="16sp" />
 
-            <!-- Mensaje de error -->
+            <!-- Error -->
             <TextView
                 android:id="@+id/tvLoginStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
+                android:layout_marginBottom="28dp"
                 android:minHeight="18dp"
                 android:textColor="@color/auth_warning"
                 android:textSize="12sp" />
 
-            <!-- Botón entrar -->
+            <!-- Botón Entrar -->
             <Button
                 android:id="@+id/btnLogin"
                 android:layout_width="match_parent"
@@ -111,8 +114,9 @@
                 android:background="@drawable/btn_bbva_teal"
                 android:text="Entrar"
                 android:textColor="@color/white"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.04" />
 
             <!-- Separador -->
             <LinearLayout
@@ -127,25 +131,25 @@
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_weight="1"
-                    android:background="@color/bbva_white_30" />
+                    android:background="@color/bbva_white_10" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="14dp"
                     android:text="o continúa con"
-                    android:textColor="@color/bbva_white_60"
-                    android:textSize="13sp" />
+                    android:textColor="@color/bbva_white_30"
+                    android:textSize="12sp" />
 
                 <View
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_weight="1"
-                    android:background="@color/bbva_white_30" />
+                    android:background="@color/bbva_white_10" />
             </LinearLayout>
 
-            <!-- Botón Google Sign-In -->
+            <!-- Google Sign-In -->
             <com.google.android.gms.common.SignInButton
                 android:id="@+id/btnGoogleSignIn"
                 android:layout_width="match_parent"
